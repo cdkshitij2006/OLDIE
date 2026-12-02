@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Kritika ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Georgia, serif;
+    color: white;
+    background:
+      radial-gradient(circle at 50% 20%, #76203f 0%, transparent 45%),
+      linear-gradient(135deg, #14000d, #480c29, #a32950);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, white, transparent),
+      radial-gradient(2px 2px at 70% 60%, white, transparent),
+      radial-gradient(2px 2px at 40% 80%, pink, transparent),
+      radial-gradient(2px 2px at 85% 20%, white, transparent);
+    background-size: 180px 180px;
+    animation: twinkle 4s infinite alternate;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 600px;
+    padding: 35px 20px;
+    border: 1px solid #ff9bb766;
+    border-radius: 25px;
+    background: #ffffff12;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 45px #ff174855;
+    animation: appear 2s ease;
+}
+
+h1 {
+    font-size: clamp(35px, 9vw, 65px);
+    color: #ffb6ce;
+    text-shadow: 0 0 25px #ff3475;
+    animation: glow 2s infinite alternate;
+}
+
+.subtitle {
+    color: #ffd6e3;
+    font-size: 19px;
+    margin: 15px 0;
+    letter-spacing: 2px;
+}
+
+.big-heart {
+    font-size: 75px;
+    margin: 15px;
+    animation: heartbeat 1.2s infinite;
+}
+
+.message {
+    font-size: 18px;
+    line-height: 1.9;
+    color: #ffe5ed;
+    margin: 20px auto;
+}
+
+button {
+    background: linear-gradient(45deg, #ff376d, #ff8cae);
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 8px;
+    box-shadow: 0 0 20px #ff376d77;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+#letter {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 15px;
+    background: #fff0f3;
+    color: #8d173f;
+    font-size: 18px;
+    line-height: 1.8;
+    animation: appear 1s ease;
+}
+
+
+.floating {
+    position: fixed;
+    bottom: -40px;
+    animation: floatUp linear forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.2); }
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff3475; }
+    to { text-shadow: 0 0 35px #ff3475, 0 0 60px #ff8cae; }
+}
+
+@keyframes twinkle {
+    from { opacity: .35; }
+    to { opacity: 1; }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+    <div class="big-heart">❤️</div>
+
+    <div class="subtitle">A LITTLE SURPRISE FOR</div>
+
+    <h1>Kritika</h1>
+
+    <p class="message">
+        You are the most beautiful chapter<br>
+        of my life. 🌹<br>
+        Your smile makes my world brighter,<br>
+        and your presence makes everything special.
+    </p>
+
+    <h2 style="color:#ffb6ce; letter-spacing:3px;">
+        I LOVE YOU ❤️
+    </h2>
+
+    <p style="margin:15px;color:#ffd6e3;">
+        Today, tomorrow and forever...
+    </p>
+
+    <button onclick="openLetter()">
+        💌 Open Your Love Letter
+    </button>
+
+    <div id="letter">
+        My dearest oldie, ❤️<br><br>
+        First of all toh thank you meri life mein aane ke liye.....<br>
+        Thank you being with me <br>
+        Thank you for the intense love which u give me <br>
+	Thank you to be always available for me when I feel low <br>
+   	Thank you for always listening to me <br>
+	Thnak you for understanding me <br>
+	Thank you for everything......<br>
+ 
+
+        <br><br>
+        I LOVE YOU SO SO MUCH ! 💖
+
+        <br><br>
+        Forever yours. ❤️
+    </div>
+
+<div id="musicStatus">A little music for my favourite person 🎶</div>
+
+</div>
+
+<!-- Romantic instrumental music -->
+<audio id="loveMusic" loop preload="none">
+    <source
+      src="https://www.bensound.com/bensound-music/bensound-romantic.mp3"
+      type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("loveMusic");
+
+function openLetter() {
+    const letter = document.getElementById("letter");
+
+    letter.style.display =
+        letter.style.display === "block" ? "none" : "block";
+}
+
+async function toggleMusic() {
+    const button = document.getElementById("musicButton");
+    const status = document.getElementById("musicStatus");
+
+    if (music.paused) {
+        try {
+            await music.play();
+            button.innerHTML = "⏸ Pause Music";
+            status.innerHTML = "Playing just for you, Kritika ❤️";
+        } catch (error) {
+            status.innerHTML =
+                "Music couldn't load. Please check your internet connection.";
+        }
+    } else {
+        music.pause();
+        button.innerHTML = "🎵 Play Romantic Music";
+        status.innerHTML = "Music paused 💕";
+    }
+}
+
+// Floating hearts and rose petals
+function createPetal() {
+    const petal = document.createElement("div");
+    petal.className = "floating";
+
+    const symbols = ["❤️", "💕", "🌹", "💗", "✨"];
+    petal.innerHTML =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.fontSize = (15 + Math.random() * 25) + "px";
+    petal.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+    document.body.appendChild(petal);
+
+    setTimeout(() => petal.remove(), 11000);
+}
+
+setInterval(createPetal, 400);
+</script>
+    
+</body>
+</html>
